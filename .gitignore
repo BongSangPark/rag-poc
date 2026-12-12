@@ -30,3 +30,6 @@ htmlcov/
 # Copies of env files (for example ".env copy.example") can hold real keys
 .env *
 **/.env *
+
+# RAG PoC local vector DB
+data/rag.db

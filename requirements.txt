@@ -1,0 +1,5 @@
+sentence-transformers>=3.0
+numpy
+anthropic>=0.40
+python-dotenv
+streamlit>=1.39
