@@ -4,13 +4,26 @@
 사전 준비: .venv\\Scripts\\python -m rag_poc.ingest  (벡터 DB 생성)
 """
 
+import os
+
 import streamlit as st
 
 from rag_poc.answer import answer
-from rag_poc.config import CLAUDE_MODEL, DB_PATH, MIN_SCORE, TOP_K
+from rag_poc.config import CLAUDE_MODEL, DB_PATH, MIN_SCORE, TOP_K  # .env 로드 포함
 from rag_poc.store import connect, load_all
 
 st.set_page_config(page_title="RAG PoC", page_icon="📚", layout="wide")
+
+# 접속 비밀번호 (APP_PASSWORD가 설정된 경우에만 적용). 공개 서버에서 API 비용 남용 방지용.
+APP_PASSWORD = os.getenv("APP_PASSWORD")
+if APP_PASSWORD and not st.session_state.get("authed"):
+    pw = st.text_input("접속 비밀번호", type="password")
+    if pw and pw == APP_PASSWORD:
+        st.session_state["authed"] = True
+        st.rerun()
+    elif pw:
+        st.error("비밀번호가 올바르지 않습니다.")
+    st.stop()
 st.title("📚 공공데이터 RAG PoC")
 st.caption(f"벡터 DB: SQLite · 답변 모델: {CLAUDE_MODEL} · 검색 상위 {TOP_K}개 · 최소 유사도 {MIN_SCORE}")
 
@@ -46,5 +59,5 @@ if st.button("질문하기", type="primary", disabled=not question.strip() or no
     if not hits:
         st.info("검색 결과가 없습니다.")
     for i, h in enumerate(hits, start=1):
-        with st.expander(f"[{i}] {h.source} · 청크 {h.chunk_index} · 유사도 {h.score:.3f}"):
+        with st.expander(f"[{i}] {h.source} · 청크 {h.chunk_index} · 유사도 {h.score:.3f} · 키워드 {h.keyword:.2f}"):
             st.write(h.text)

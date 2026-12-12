@@ -20,7 +20,11 @@ def main() -> None:
         store.reset(conn)  # 매번 깨끗하게 다시 적재
         total = 0
         for doc in docs:
-            chunks = chunk_text(doc.text)
+            if doc.rows is not None:
+                # CSV: 행 하나를 청크 하나로 (행이 CHUNK_SIZE보다 길 때만 추가로 분할)
+                chunks = [c for row in doc.rows for c in chunk_text(row)]
+            else:
+                chunks = chunk_text(doc.text)
             vectors = embed(chunks)
             store.add_document(conn, doc.source, chunks, vectors)
             total += len(chunks)

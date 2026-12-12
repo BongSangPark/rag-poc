@@ -14,7 +14,7 @@ def ask_once(question: str) -> None:
     print(f"\n[답변]\n{text}\n")
     print("[참고 청크]")
     for i, h in enumerate(hits, start=1):
-        print(f"  [{i}] {h.source} (청크 {h.chunk_index}, 유사도 {h.score:.3f})")
+        print(f"  [{i}] {h.source} (청크 {h.chunk_index}, 유사도 {h.score:.3f}, 키워드 {h.keyword:.2f})")
         print(f"      {h.text[:120].replace(chr(10), ' ')}...")
 
 
