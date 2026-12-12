@@ -12,7 +12,7 @@ from rag_poc.answer import answer
 from rag_poc.config import CLAUDE_MODEL, DB_PATH, MIN_SCORE, TOP_K  # .env 로드 포함
 from rag_poc.store import connect, load_all
 
-st.set_page_config(page_title="RAG PoC", page_icon="📚", layout="wide")
+st.set_page_config(page_title="RAG PoC", layout="wide")
 
 # 접속 비밀번호 (APP_PASSWORD가 설정된 경우에만 적용). 공개 서버에서 API 비용 남용 방지용.
 APP_PASSWORD = os.getenv("APP_PASSWORD")
@@ -24,7 +24,7 @@ if APP_PASSWORD and not st.session_state.get("authed"):
     elif pw:
         st.error("비밀번호가 올바르지 않습니다.")
     st.stop()
-st.title("📚 공공데이터 RAG PoC")
+st.title("공공데이터 RAG PoC")
 st.caption(f"벡터 DB: SQLite · 답변 모델: {CLAUDE_MODEL} · 검색 상위 {TOP_K}개 · 최소 유사도 {MIN_SCORE}")
 
 # 사이드바: 벡터 DB 상태
